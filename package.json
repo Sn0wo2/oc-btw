@@ -1,0 +1,74 @@
+{
+  "name": "oc-btw",
+  "version": "0.0.0",
+  "description": "Ask transient side questions from OpenCode sessions via RPC or /btw",
+  "keywords": [
+    "opencode",
+    "opencode2",
+    "opencode-plugin",
+    "opencode2-plugin",
+    "session",
+    "btw"
+  ],
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Me0wo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sn0wo2/oc-btw.git"
+  },
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "src",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.ts",
+    "./rpc": "./src/rpc.ts"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.9.18",
+    "@opentui/solid": ">=0.9.18"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": {
+      "optional": true
+    },
+    "@opentui/solid": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "lint": "oxlint --type-aware --deny-warnings && oxfmt --check",
+    "lint:fix": "oxlint --type-aware --fix --deny-warnings && oxfmt --write",
+    "check": "tsc --noEmit",
+    "security": "bun audit --registry=https://registry.npmjs.org",
+    "ci": "bun run lint && bun run check && bun run security"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.4",
+    "@opencode/schema": "2.6.4",
+    "solid-js": "^1.9.21",
+    "zod": "^4.6.7",
+    "@opencode/theme": "2.6.4"
+  },
+  "devDependencies": {
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/bun": "^1.5.0",
+    "typescript": "^7.1.2",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000"
+  },
+  "overrides": {
+    "glob": "15.0.9",
+    "minimatch": "11.0.19",
+    "tar": "8.1.10",
+    "parse5": "8.1.1"
+  }
+}
