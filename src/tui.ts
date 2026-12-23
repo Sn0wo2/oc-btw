@@ -188,7 +188,6 @@ export default Plugin.define({
             description: "/btw <question> · /btw history · /btw clear",
             group: "Session",
             palette: true,
-            slash: { name: "btw", arguments: true },
             async run(input) {
               const route = ctx.ui.router.current()
               if (route.type !== "session") return toast.show({ message: "Open a session first", variant: "warning" })
